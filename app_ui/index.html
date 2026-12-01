@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en" data-accent="indigo" data-liquid="on" data-backdrop="sunset" data-glass="liquid" data-motion="on">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ForgePilot Workspace</title>
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="liquid-backdrop" aria-hidden="true">
+    <div class="lb-sky"></div>
+    <div class="lb-sun"></div>
+    <div class="lb-cloud lb-cloud-1"></div>
+    <div class="lb-cloud lb-cloud-2"></div>
+    <div class="lb-cloud lb-cloud-3"></div>
+    <div class="lb-horizon"></div>
+    <div class="lb-water"></div>
+  </div>
+  <div class="bg-aurora" aria-hidden="true">
+    <span class="aurora-orb orb-1"></span>
+    <span class="aurora-orb orb-2"></span>
+    <span class="aurora-orb orb-3"></span>
+  </div>
+  <canvas id="bg-matrix" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- ── Left Sidebar ───────────────────────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M5 18L11.5 5L14.8 11.6L19 9.5L13.2 19H5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+              <circle cx="17.5" cy="5.5" r="1.6" fill="currentColor" />
+            </svg>
+          </div>
+          <span class="brand-name">ForgePilot</span>
+        </div>
+        <span class="brand-ver" id="brand-ver">V1.8.2</span>
+      </div>
+
+      <button class="palette-trigger" id="btn-open-palette" type="button" title="Open Command Palette (Ctrl+K)">
+        <span class="pal-left">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Quick jump...</span>
+        </span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <nav class="side-nav" id="side-nav">
+        <button class="nav-item active" data-view="home">
+          <span class="nav-ic">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">Home</span>
+            <span class="nav-sub">OVERVIEW, AI, GUIDES</span>
+          </span>
+          <span class="nav-pill" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-item" data-view="activity">
+          <span class="nav-ic">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">Activity</span>
+            <span class="nav-sub">LIVE TOOL INSPECTOR</span>
+          </span>
+          <span class="nav-badge" id="nav-activity-badge">0</span>
+          <span class="nav-pill" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-item" data-view="environment">
+          <span class="nav-ic">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13v8M13 17h8"/></svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">Skills</span>
+            <span class="nav-sub">PLAYBOOKS &amp; PRESETS</span>
+          </span>
+          <span class="nav-pill" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-item" data-view="prompts">
+          <span class="nav-ic">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">Prompts</span>
+            <span class="nav-sub">GLOBAL RULES &amp; LIBRARY</span>
+          </span>
+          <span class="nav-pill" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-item" data-view="connections">
+          <span class="nav-ic">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.5 9.5l5 5"/><path d="M14 7h3a2 2 0 0 1 2 2v3"/></svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">Connections</span>
+            <span class="nav-sub">MCP &amp; HEALTH DOCTOR</span>
+          </span>
+          <span class="nav-pill" aria-hidden="true"></span>
+        </button>
+
+        <button class="nav-item" data-view="settings">
+          <span class="nav-ic">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .7.41 1.33 1.05 1.6.15.06.31.1.48.1H21a2 2 0 1 1 0 4h-.09c-.7 0-1.33.41-1.51 1Z"/></svg>
+          </span>
+          <span class="nav-text">
+            <span class="nav-title">Settings</span>
+            <span class="nav-sub">THEME &amp; PREFERENCES</span>
+          </span>
+          <span class="nav-pill" aria-hidden="true"></span>
+        </button>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="profile-card">
+          <div class="profile-avatar" id="profile-avatar">B</div>
+          <div class="profile-meta">
+            <div class="profile-name" id="profile-name">Builder</div>
+            <div class="profile-role" id="profile-role">12 AI · LOCAL BRIDGE</div>
+          </div>
+          <button class="icon-mini" id="btn-quit-side" title="Quit ForgePilot completely">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Main Workspace ─────────────────────────────────────────────── -->
+    <main class="main-area">
+      <header class="top-header">
+        <div>
+          <div class="eyebrow" id="page-eyebrow">— HOME</div>
+          <h1 class="page-greeting" id="page-title">Good evening, Builder</h1>
+          <p class="page-sub" id="page-sub">Bridge online. Pick a chat, equip skills, build.</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="status-pill" id="header-pill">
+            <span class="pulse-dot"></span>
+            <span id="header-pill-txt">BRIDGE ONLINE</span>
+          </div>
+
+          <button class="hdr-btn badge-host" id="btn-open-logs" title="Open Live Bridge Logs">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span class="hdr-badge" id="logs-badge">0</span>
+          </button>
+
+          <button class="hdr-btn" id="btn-refresh-top" title="Refresh Bridge &amp; Studio">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+
+          <button class="hdr-btn" id="btn-restart-top" title="Restart Roblox MCP Proxy">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ── View: Home ───────────────────────────────────────────────── -->
+      <section class="view active" id="view-home">
+        <div class="subtab-bar">
+          <div class="subtab-group">
+            <button class="subtab active" data-subtab="overview">Overview</button>
+            <button class="subtab" data-subtab="providers">Providers <span class="count-pill" id="prov-count-pill">12</span></button>
+            <button class="subtab" data-subtab="guides">Quick Guide</button>
+          </div>
+          <div class="telemetry-chips">
+            <span class="mini-pill" id="hero-uptime">UPTIME 0m</span>
+            <span class="mini-pill accent" id="hero-skills-pill">13 PLAYBOOKS · 110 GUIDES</span>
+          </div>
+        </div>
+
+        <!-- Subtab: Overview -->
+        <div class="subpanel active" id="sub-overview">
+          <div class="hero-card glass-surface">
+            <div class="hero-left">
+              <div class="eyebrow">— FORGEPILOT STUDIO WORKSPACE</div>
+              <h2 class="hero-headline">
+                One bridge.<br />
+                <span class="hero-gradient">Twelve frontier AIs.</span>
+              </h2>
+              <p class="hero-desc">
+                Connect leading AI providers to Roblox Studio. ForgePilot includes 13 configurable playbooks and 110 bundled local guides, searchable and loadable on demand, with no terminal popups.
+              </p>
+              <div class="hero-ctas">
+                <button class="btn-primary" id="cta-browse-providers">BROWSE 12 PROVIDERS →</button>
+                <button class="btn-outline" id="cta-open-skills">SKILL PLAYBOOKS</button>
+              </div>
+              <div class="pinned-wrap">
+                <span class="pinned-label">QUICK LAUNCH PINNED</span>
+                <div class="pinned-row" id="pinned-providers-row"></div>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="eyebrow-muted">LIVE DATA PIPELINE</div>
+              <div class="diagram-row">
+                <div class="diagram-node">
+                  <span class="diag-idx">01</span>
+                  <div class="diag-title">AI Chat</div>
+                  <div class="diag-sub" id="diag-tabs">0 active tabs</div>
+                </div>
+                <div class="diagram-flow"><span></span></div>
+                <div class="diagram-hub">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+                    <path d="M5 18L11.5 5L14.8 11.6L19 9.5L13.2 19H5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+                    <circle cx="17.5" cy="5.5" r="1.6" fill="currentColor" />
+                  </svg>
+                </div>
+                <div class="diagram-flow"><span></span></div>
+                <div class="diagram-node">
+                  <span class="diag-idx">02</span>
+                  <div class="diag-title">Studio MCP</div>
+                  <div class="diag-sub" id="diag-tools-sub">0 commands</div>
+                </div>
+              </div>
+
+              <div class="diagram-status" id="diagram-status">
+                <span class="dot-sm"></span>
+                <span id="diagram-status-txt">Local bridge online · choose an AI to start</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-col KPI grid -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">COMMANDS</span>
+                <span class="kpi-idx">01</span>
+              </div>
+              <div class="kpi-val" id="kpi-commands">0</div>
+              <div class="kpi-sub">Live Studio + MCP tools</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">ROBLOX STUDIO</span>
+                <span class="kpi-idx">02</span>
+              </div>
+              <div class="kpi-val" id="kpi-studio">Checking...</div>
+              <div class="kpi-sub" id="kpi-studio-sub">Probing Studio MCP connection</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">TOOL CALLS</span>
+                <span class="kpi-idx">03</span>
+              </div>
+              <div class="kpi-val" id="kpi-activity">0</div>
+              <div class="kpi-sub" id="kpi-activity-sub">0ms avg latency</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">SKILLS AVAILABLE</span>
+                <span class="kpi-idx">04</span>
+              </div>
+              <div class="kpi-val" id="kpi-skills-kpi">0</div>
+              <div class="kpi-sub" id="kpi-skills-sub">Ready to inject</div>
+            </div>
+          </div>
+
+          <div class="action-strip">
+            <button class="btn-outline sm" id="btn-refresh-overview">REFRESH CONNECTIONS</button>
+            <button class="btn-outline sm" id="btn-overview-diag">RUN HEALTH CHECK</button>
+            <button class="btn-outline sm" id="btn-overview-ext">OPEN EXTENSION FOLDER</button>
+          </div>
+
+          <div class="quick-grid">
+            <button class="quick-card" id="quick-skills">
+              <div class="quick-ic">✦</div>
+              <div class="quick-body">
+                <div class="quick-title">Overpowered Pro Skills</div>
+                <div class="quick-sub" id="quick-skills-sub">9 AAA playbooks &amp; preset packs</div>
+              </div>
+              <span class="quick-arrow">→</span>
+            </button>
+
+            <button class="quick-card" id="quick-prompts">
+              <div class="quick-ic">⌘</div>
+              <div class="quick-body">
+                <div class="quick-title">Prompt Studio</div>
+                <div class="quick-sub">Global Studio rules + starter prompts</div>
+              </div>
+              <span class="quick-arrow">→</span>
+            </button>
+
+            <button class="quick-card" id="quick-activity">
+              <div class="quick-ic">⚡</div>
+              <div class="quick-body">
+                <div class="quick-title">Live Activity Inspector</div>
+                <div class="quick-sub">Inspect AI tool args, output &amp; timing</div>
+              </div>
+              <span class="quick-arrow">→</span>
+            </button>
+
+            <button class="quick-card" id="quick-connections">
+              <div class="quick-ic">☍</div>
+              <div class="quick-body">
+                <div class="quick-title">MCP &amp; Health Doctor</div>
+                <div class="quick-sub">Auto-diagnose ports, Studio &amp; servers</div>
+              </div>
+              <span class="quick-arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Subtab: Providers -->
+        <div class="subpanel" id="sub-providers">
+          <div class="toolbar-row">
+            <div class="filter-pills" id="prov-filters">
+              <button class="filter-pill active" data-pcat="All">All (12)</button>
+              <button class="filter-pill" data-pcat="Coding">Coding</button>
+              <button class="filter-pill" data-pcat="Vision">Vision</button>
+              <button class="filter-pill" data-pcat="Fast">Fast</button>
+              <button class="filter-pill" data-pcat="Multi-model">Multi-model</button>
+            </div>
+            <input type="search" id="prov-search" class="search-input" placeholder="Search AI providers..." />
+          </div>
+          <div class="providers-grid" id="providers-grid"></div>
+        </div>
+
+        <!-- Subtab: Guides -->
+        <div class="subpanel" id="sub-guides">
+          <div class="section-head">
+            <div>
+              <h2 class="sec-title">Setup &amp; Pro Workflow</h2>
+              <p class="sec-sub">Everything runs silently in the background via this desktop app.</p>
+            </div>
+          </div>
+          <div class="guides-grid">
+            <div class="guide-card">
+              <div class="guide-num">01</div>
+              <h3>Load / Reload the Extension</h3>
+              <p>Open <code>edge://extensions</code> or <code>chrome://extensions</code>, enable <b>Developer mode</b>, load <code>forgepilot-extension</code>, and click <b>Reload (↻)</b> after updating.</p>
+              <button class="btn-outline sm" data-folder="extension">OPEN EXTENSION FOLDER</button>
+            </div>
+            <div class="guide-card">
+              <div class="guide-num">02</div>
+              <h3>Connect Roblox Studio MCP</h3>
+              <p>Open a place in Roblox Studio, open <b>Assistant Settings &gt; MCP Servers</b>, toggle <b>Enable Studio as MCP server</b> on, and run our Health Doctor anytime.</p>
+              <button class="btn-outline sm" id="guide-diag">RUN HEALTH DOCTOR</button>
+            </div>
+            <div class="guide-card">
+              <div class="guide-num">03</div>
+              <h3>Equip Presets &amp; Global Rules</h3>
+              <p>Apply a 1-click skill pack in <b>Skills</b> (UI, Combat VFX, NPC AI, Architecture, Lighting, Networking) and set always-on project rules in <b>Prompts</b>.</p>
+              <button class="btn-outline sm" id="guide-open-env">OPEN SKILLS</button>
+            </div>
+            <div class="guide-card">
+              <div class="guide-num">04</div>
+              <h3>Launch Any of the 12 AIs</h3>
+              <p>Open Claude, ChatGPT, DeepSeek, Gemini, Google AI Studio, Grok, Mistral, Arena or any provider, then click <b>▶︎ Start Roblox agent</b> (or <b>＋ New agent chat</b> on older chats).</p>
+              <button class="btn-primary sm" id="guide-browse-ai">BROWSE PROVIDERS →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── View: Activity ───────────────────────────────────────────── -->
+      <section class="view" id="view-activity">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">TOTAL CALLS</span><span class="kpi-idx">01</span></div>
+            <div class="kpi-val" id="act-total">0</div>
+            <div class="kpi-sub">Commands executed this session</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">SUCCEEDED</span><span class="kpi-idx">02</span></div>
+            <div class="kpi-val" id="act-ok">0</div>
+            <div class="kpi-sub" id="act-rate">100% success rate</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">ERRORS</span><span class="kpi-idx">03</span></div>
+            <div class="kpi-val" id="act-err">0</div>
+            <div class="kpi-sub">Failed or timed out calls</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">AVG LATENCY</span><span class="kpi-idx">04</span></div>
+            <div class="kpi-val" id="act-ms">0ms</div>
+            <div class="kpi-sub">Round-trip execution speed</div>
+          </div>
+        </div>
+
+        <div class="toolbar-row" style="margin-top:16px">
+          <div class="filter-pills" id="activity-filters">
+            <button class="filter-pill active" data-af="all">All</button>
+            <button class="filter-pill" data-af="ok">Succeeded</button>
+            <button class="filter-pill" data-af="err">Errors</button>
+          </div>
+          <div class="toolbar-actions">
+            <input type="search" id="activity-search" class="search-input" placeholder="Filter tool calls..." />
+            <button class="btn-outline sm" id="btn-export-activity">EXPORT JSON</button>
+            <button class="btn-outline sm" id="btn-clear-activity">CLEAR TIMELINE</button>
+          </div>
+        </div>
+
+        <div class="activity-list" id="activity-list"></div>
+      </section>
+
+      <!-- ── View: Skills (Environment) ───────────────────────────────── -->
+      <section class="view" id="view-environment">
+        <div class="presets-panel">
+          <div class="presets-head">
+            <div>
+              <div class="eyebrow">ONE-CLICK SKILL LOADOUTS</div>
+              <div class="presets-sub">13 active-toggle playbooks plus 110 local guides, available on demand. Local guides are read-only here and remain searchable/loadable through the agent.</div>
+            </div>
+          </div>
+          <div class="presets-row" id="presets-row"></div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="filter-pills" id="skill-filters">
+            <button class="filter-pill active" data-cat="All">All</button>
+            <button class="filter-pill" data-cat="UI">UI</button>
+            <button class="filter-pill" data-cat="Building">Building</button>
+            <button class="filter-pill" data-cat="Game Cloning">Game Cloning</button>
+            <button class="filter-pill" data-cat="Animations">Animations</button>
+            <button class="filter-pill" data-cat="Cutscenes">Cutscenes</button>
+            <button class="filter-pill" data-cat="Combat &amp; VFX">Combat &amp; VFX</button>
+            <button class="filter-pill" data-cat="Scripting">Scripting</button>
+            <button class="filter-pill" data-cat="Gameplay">Gameplay</button>
+            <button class="filter-pill" data-cat="Polish">Polish</button>
+            <button class="filter-pill" data-cat="Optimization">Optimization</button>
+            <button class="filter-pill" data-cat="Custom">Custom</button>
+            <button class="filter-pill" data-cat="Local Guides">Local Guides (110)</button>
+          </div>
+          <div class="toolbar-actions">
+            <input type="search" id="skill-search" class="search-input" placeholder="Search skills..." />
+            <button class="btn-outline sm" id="btn-import-skill">IMPORT .MD</button>
+            <input type="file" id="skill-import-file" accept=".md,.markdown,.txt" hidden />
+            <button class="btn-outline sm" data-folder="skills">FOLDER</button>
+            <button class="btn-primary sm" id="btn-new-skill">+ NEW SKILL</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </section>
+
+      <!-- ── View: Prompts Studio ─────────────────────────────────────── -->
+      <section class="view" id="view-prompts">
+        <div class="prompts-layout">
+          <div class="surface-card">
+            <div class="section-head tight">
+              <div>
+                <h2 class="sec-title">Global Studio Instructions</h2>
+                <p class="sec-sub">Automatically appended to the system prompt on EVERY new chat across all 12 AI providers.</p>
+              </div>
+              <span class="tag accent">Synced Live</span>
+            </div>
+            <form id="global-prompt-form" class="form-stack">
+              <textarea id="global-prompt-input" rows="5" placeholder="Example: Always write --!strict Luau with type exports. Use ReplicatedStorage.Shared for shared modules. Keep all UI obsidian dark (#0A0B0F) with #38BDF8 cyan accents."></textarea>
+              <div class="form-actions between">
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary sm">SAVE &amp; SYNC TO ALL AIS</button>
+                  <button type="button" class="btn-outline sm" id="btn-clear-global-prompt">CLEAR</button>
+                </div>
+                <span class="form-msg" id="global-prompt-msg"></span>
+              </div>
+            </form>
+          </div>
+
+          <div class="prompts-split">
+            <div>
+              <div class="section-head tight">
+                <div>
+                  <h2 class="sec-title">AAA Starter Prompts</h2>
+                  <p class="sec-sub">Pre-tuned prompts that trigger your Pro Skills immediately on Turn 1.</p>
+                </div>
+              </div>
+              <div class="prompts-grid" id="starter-prompts-grid"></div>
+            </div>
+
+            <div>
+              <div class="section-head tight">
+                <div>
+                  <h2 class="sec-title">My Prompt Library</h2>
+                  <p class="sec-sub">Reusable instructions and templates saved in your workspace.</p>
+                </div>
+                <button class="btn-primary sm" id="btn-new-prompt">+ SAVE PROMPT</button>
+              </div>
+              <div class="prompts-grid" id="custom-prompts-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── View: Connections (Apps, Doctor & Servers) ───────────────── -->
+      <section class="view" id="view-connections">
+        <div class="conn-layout">
+          <div class="conn-left">
+            <div class="surface-card" style="margin-bottom:16px">
+              <div class="section-head tight">
+                <div>
+                  <h2 class="sec-title">System Health Doctor</h2>
+                  <p class="sec-sub">Checks WebSocket bridge, Extension parity, StudioMCP binary, and Port 13469 conflicts.</p>
+                </div>
+                <div class="toolbar-actions">
+                  <button class="btn-outline sm" id="btn-copy-diag">COPY REPORT</button>
+                  <button class="btn-primary sm" id="btn-run-diag">RUN CHECK</button>
+                </div>
+              </div>
+              <div class="diag-list" id="diag-list">
+                <div class="sec-sub">Click "Run Check" to inspect your environment.</div>
+              </div>
+            </div>
+
+            <div class="surface-card extension-control-card" style="margin-bottom:16px">
+              <div class="section-head tight">
+                <div>
+                  <h2 class="sec-title">Browser Extension Control</h2>
+                  <p class="sec-sub" id="ext-control-summary">Waiting for extension state</p>
+                </div>
+                <span class="tag amber" id="ext-connection-status">UNKNOWN</span>
+              </div>
+              <div class="ext-control-actions">
+                <label class="ext-mode-toggle"><input type="checkbox" id="ext-mode-enabled" checked /> <span>Extension Mode enabled</span></label>
+                <button class="btn-outline sm" id="btn-ext-reconnect">RECONNECT EXTENSION</button>
+              </div>
+              <p class="sec-sub ext-control-note">Turning Extension Mode off blocks new browser-driven tools and cancels queued work. In-flight operations finish safely and are not resumed when turned back on.</p>
+            </div>
+
+            <div class="section-head tight">
+              <div>
+                <h2 class="sec-title">MCP Servers</h2>
+                <p class="sec-sub">Hot-managed stdio MCP processes hosted by ForgePilot.</p>
+              </div>
+              <button class="btn-outline sm" id="btn-restart-all">RESTART ALL</button>
+            </div>
+            <div class="servers-list" id="servers-list"></div>
+
+            <div class="add-server-card">
+              <h3 class="card-heading">Add Addon MCP Server</h3>
+              <form id="add-server-form" class="form-stack">
+                <div class="form-row">
+                  <label>
+                    <span>Server ID</span>
+                    <input type="text" id="srv-id" placeholder="blender" required />
+                  </label>
+                  <label>
+                    <span>Command</span>
+                    <input type="text" id="srv-cmd" placeholder="uvx" required />
+                  </label>
+                </div>
+                <label>
+                  <span>Arguments (space separated)</span>
+                  <input type="text" id="srv-args" placeholder="blender-mcp" />
+                </label>
+                <label>
+                  <span>Environment JSON (optional)</span>
+                  <input type="text" id="srv-env" placeholder='{"API_KEY": "..."}' />
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary sm">ADD &amp; CONNECT</button>
+                  <span class="form-msg" id="add-server-msg"></span>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="conn-right">
+            <div class="section-head tight">
+              <div>
+                <h2 class="sec-title">Live Commands</h2>
+                <p class="sec-sub" id="tools-count-sub">0 commands loaded · click any command to copy JSON</p>
+              </div>
+              <input type="search" id="tool-search" class="search-input" placeholder="Search commands..." />
+            </div>
+            <div class="tools-list" id="tools-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── View: Settings ───────────────────────────────────────────── -->
+      <section class="view" id="view-settings">
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h2 class="sec-title">Appearance &amp; Workspace</h2>
+            <p class="sec-sub">Customize your ForgePilot visual theme and background behavior.</p>
+
+            <form id="settings-form" class="form-stack" style="margin-top:14px">
+              <label>
+                <span>Display Name</span>
+                <input type="text" id="set-username" maxlength="40" placeholder="Builder" />
+              </label>
+
+              <div>
+                <div class="field-caption">Accent Theme</div>
+                <div class="accent-swatches" id="accent-swatches">
+                  <button type="button" class="swatch active" data-accent-pick="indigo"><span class="sw-dot" style="background:#818cf8"></span>Indigo</button>
+                  <button type="button" class="swatch" data-accent-pick="cyan"><span class="sw-dot" style="background:#38bdf8"></span>Cyan</button>
+                  <button type="button" class="swatch" data-accent-pick="emerald"><span class="sw-dot" style="background:#34d399"></span>Emerald</button>
+                  <button type="button" class="swatch" data-accent-pick="amber"><span class="sw-dot" style="background:#fbbf24"></span>Amber</button>
+                  <button type="button" class="swatch" data-accent-pick="crimson"><span class="sw-dot" style="background:#f43f5e"></span>Crimson</button>
+                  <button type="button" class="swatch" data-accent-pick="prism"><span class="sw-dot" style="background:linear-gradient(135deg,#38bdf8,#c084fc,#f472b6)"></span>Prism</button>
+                </div>
+              </div>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Liquid Glass Mode</div>
+                  <div class="toggle-sub">Apple-style translucent blown glass with curved specular rims and live atmospheric refraction.</div>
+                </div>
+                <input type="checkbox" id="set-liquid-glass" checked />
+              </label>
+
+              <div>
+                <div class="field-caption">Liquid Glass Backdrop</div>
+                <div class="accent-swatches" id="backdrop-swatches">
+                  <button type="button" class="swatch active" data-backdrop-pick="sunset"><span class="sw-dot" style="background:linear-gradient(135deg,#3c4e6b,#f7c58a,#1d2229)"></span>Sunset Skyline</button>
+                  <button type="button" class="swatch" data-backdrop-pick="aurora"><span class="sw-dot" style="background:linear-gradient(135deg,#0f172a,#34d399,#818cf8)"></span>Aurora Sky</button>
+                  <button type="button" class="swatch" data-backdrop-pick="ocean"><span class="sw-dot" style="background:linear-gradient(135deg,#0c4a6e,#38bdf8,#fef3c7)"></span>Deep Ocean</button>
+                  <button type="button" class="swatch" data-backdrop-pick="midnight"><span class="sw-dot" style="background:linear-gradient(135deg,#090a14,#6366f1,#ec4899)"></span>Midnight Neon</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="field-caption">Glass Refraction Style</div>
+                <div class="accent-swatches" id="glass-style-pills">
+                  <button type="button" class="swatch active" data-glass-pick="liquid">Liquid Glass</button>
+                  <button type="button" class="swatch" data-glass-pick="frosted">Frosted Dark</button>
+                  <button type="button" class="swatch" data-glass-pick="crystal">Crystal Clear</button>
+                </div>
+              </div>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Ambient Background Motion</div>
+                  <div class="toggle-sub">Subtle animated dot-grid backdrop across the dashboard.</div>
+                </div>
+                <input type="checkbox" id="set-motion" checked />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Keep bridge running in System Tray</div>
+                  <div class="toggle-sub">Closing this window leaves the local bridge alive silently in the background.</div>
+                </div>
+                <input type="checkbox" id="set-tray" />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Open dashboard window on launch</div>
+                  <div class="toggle-sub">Show this window automatically when starting ForgePilot.</div>
+                </div>
+                <input type="checkbox" id="set-autoopen" />
+              </label>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary sm">SAVE PREFERENCES</button>
+                <span class="form-msg" id="settings-msg"></span>
+              </div>
+            </form>
+          </div>
+
+          <div class="settings-card">
+            <h2 class="sec-title">Workspace Folders &amp; Actions</h2>
+            <p class="sec-sub">Direct access to local files, logs, and extension directory.</p>
+
+            <div class="folder-actions">
+              <button class="quick-card" data-folder="extension">
+                <div class="quick-ic">◫</div>
+                <div class="quick-body">
+                  <div class="quick-title">Extension Folder</div>
+                  <div class="quick-sub" id="path-ext">forgepilot-extension</div>
+                </div>
+                <span class="quick-arrow">→</span>
+              </button>
+
+              <button class="quick-card" data-folder="skills">
+                <div class="quick-ic">✦</div>
+                <div class="quick-body">
+                  <div class="quick-title">Skills Folder</div>
+                  <div class="quick-sub" id="path-skills">skills</div>
+                </div>
+                <span class="quick-arrow">→</span>
+              </button>
+
+              <button class="quick-card" data-folder="logs">
+                <div class="quick-ic">≡</div>
+                <div class="quick-body">
+                  <div class="quick-title">Bridge Logs</div>
+                  <div class="quick-sub" id="path-logs">logs</div>
+                </div>
+                <span class="quick-arrow">→</span>
+              </button>
+
+              <button class="quick-card danger" id="btn-quit-settings">
+                <div class="quick-ic">⏻</div>
+                <div class="quick-body">
+                  <div class="quick-title">Quit ForgePilot</div>
+                  <div class="quick-sub">Stop local bridge, MCP servers &amp; system tray</div>
+                </div>
+                <span class="quick-arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ── Skill Editor Modal ─────────────────────────────────────────────── -->
+  <div class="modal-backdrop" id="skill-modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" id="skill-modal-eyebrow">— EDIT SKILL PLAYBOOK</div>
+          <h2 class="modal-title" id="skill-modal-title">Edit Skill</h2>
+        </div>
+        <button class="hdr-btn" id="skill-modal-close">✕</button>
+      </div>
+
+      <form id="skill-form" class="form-stack">
+        <div class="form-row">
+          <label>
+            <span>Skill Name</span>
+            <input type="text" id="sk-name" required placeholder="e.g. Pet Hatching &amp; Gacha Polish" />
+          </label>
+          <label>
+            <span>Skill ID (slug)</span>
+            <input type="text" id="sk-id" placeholder="auto-generated" />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            <span>Category</span>
+            <select id="sk-cat">
+              <option value="UI">UI</option>
+              <option value="Building">Building</option>
+              <option value="Game Cloning">Game Cloning</option>
+              <option value="Animations">Animations</option>
+              <option value="Cutscenes">Cutscenes</option>
+              <option value="Combat &amp; VFX">Combat &amp; VFX</option>
+              <option value="Scripting">Scripting</option>
+              <option value="Gameplay">Gameplay</option>
+              <option value="Polish">Polish</option>
+              <option value="Optimization">Optimization</option>
+              <option value="Custom">Custom</option>
+              <option value="Local Guides">Local Guides</option>
+            </select>
+          </label>
+          <label>
+            <span>Injection Mode</span>
+            <select id="sk-mode">
+              <option value="auto">Auto (agent calls read_skill when relevant)</option>
+              <option value="always">Always-on (embedded in every prompt)</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          <span>Tagline (tells the AI when to activate this skill)</span>
+          <input type="text" id="sk-tagline" placeholder="e.g. Hatching VFX, rarity probabilities, egg rigs, and celebratory UI." />
+        </label>
+
+        <label>
+          <span>Playbook Markdown Instructions</span>
+          <textarea id="sk-content" rows="13" required></textarea>
+        </label>
+
+        <div class="form-actions between">
+          <span class="form-msg" id="skill-form-msg"></span>
+          <div class="form-actions">
+            <button type="button" class="btn-outline sm" id="skill-modal-cancel">CANCEL</button>
+            <button type="submit" class="btn-primary sm">SAVE SKILL</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Custom Prompt Modal ────────────────────────────────────────────── -->
+  <div class="modal-backdrop" id="prompt-modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">— PROMPT LIBRARY</div>
+          <h2 class="modal-title">Save Prompt Snippet</h2>
+        </div>
+        <button class="hdr-btn" id="prompt-modal-close">✕</button>
+      </div>
+      <form id="prompt-form" class="form-stack">
+        <div class="form-row">
+          <label>
+            <span>Title</span>
+            <input type="text" id="pr-title" required placeholder="e.g. Stylized Sword Trail System" />
+          </label>
+          <label>
+            <span>Category</span>
+            <input type="text" id="pr-cat" placeholder="Combat &amp; VFX" />
+          </label>
+        </div>
+        <label>
+          <span>Prompt Text</span>
+          <textarea id="pr-text" rows="7" required placeholder="Instructions you can copy into any AI chat with 1 click..."></textarea>
+        </label>
+        <div class="form-actions between">
+          <span class="form-msg" id="prompt-form-msg"></span>
+          <div class="form-actions">
+            <button type="button" class="btn-outline sm" id="prompt-modal-cancel">CANCEL</button>
+            <button type="submit" class="btn-primary sm">SAVE PROMPT</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Command Palette (Ctrl+K) ───────────────────────────────────────── -->
+  <div class="modal-backdrop" id="cmd-palette" hidden>
+    <div class="palette-card">
+      <div class="palette-input-row">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="palette-input" placeholder="Type to jump to a tab, launch Claude/ChatGPT/Gemini, toggle a skill, or run Diagnostics..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="palette-results" id="palette-results"></div>
+    </div>
+  </div>
+
+  <!-- ── Slide-over Logs Drawer ─────────────────────────────────────────── -->
+  <div class="drawer-backdrop" id="logs-drawer" hidden>
+    <div class="drawer-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">— BRIDGE TELEMETRY</div>
+          <h2 class="modal-title">Bridge Logs</h2>
+        </div>
+        <div class="form-actions">
+          <button class="btn-outline sm" id="btn-copy-logs">COPY ALL</button>
+          <button class="hdr-btn" id="btn-close-logs">✕</button>
+        </div>
+      </div>
+      <input type="search" id="logs-filter" class="search-input full" placeholder="Filter log entries..." />
+      <div class="logs-stream" id="logs-stream"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
